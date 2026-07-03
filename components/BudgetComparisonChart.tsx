@@ -32,7 +32,7 @@ const BudgetComparisonChart = ({
 
   const spentValues = usages.map((u) => u.spent);
 
-  // color the spent bar by how close it is to the limit
+  // color spent bar by usage
   const spentColors = usages.map((u) =>
     u.percentage > 100
       ? "#ef4444" // over budget

@@ -24,7 +24,7 @@ const FinancialInsightsPage = async () => {
       }),
   );
 
-  // per-account bundles so the page can filter insights to a single account
+  // per-account bundles for scoping
   const accounts = accountResults
     .filter((r: any) => r?.data)
     .map((r: any) => ({

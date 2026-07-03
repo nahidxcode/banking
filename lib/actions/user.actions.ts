@@ -62,9 +62,7 @@ export const signIn = async ({ email, password }: signInProps) => {
 export const signUp = async ({ password, ...userData }: SignUpParams) => {
   const { email, firstName, lastName } = userData;
 
-  // Bangladesh signup doesn't collect SSN/state, but the Appwrite users
-  // collection requires them and the Dwolla (US sandbox) customer needs a valid
-  // SSN + 2-letter state — fill safe placeholders so both keep working.
+  // placeholder SSN/state for appwrite + dwolla
   const compliance = {
     ssn: userData.ssn || "1234",
     state: userData.state || "NY",
@@ -84,9 +82,7 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
 
     if (!newUserAccount) throw new Error("Error creating user");
 
-    // Dwolla (US sandbox) validates US-format fields; a Bangladeshi postal code
-    // isn't a valid US ZIP, so send a placeholder ZIP to Dwolla while still
-    // storing the user's real postal code in our own DB below.
+    // placeholder US ZIP for dwolla
     const dwollaCustomerUrl = await createDwollaCustomer({
       ...userData,
       ...compliance,
@@ -126,9 +122,7 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
   }
 };
 
-// A transient network problem talking to Appwrite — distinct from a genuine
-// "not signed in" (no/invalid session) response. node's fetch surfaces these
-// either as an error `code` or, when wrapped, on `error.cause.code`.
+// transient network error vs real auth failure
 function isTransientNetworkError(error: unknown): boolean {
   const transientCodes = new Set([
     "UND_ERR_CONNECT_TIMEOUT",
@@ -145,7 +139,7 @@ function isTransientNetworkError(error: unknown): boolean {
   const code = typeof err?.code === "string" ? err.code : err?.cause?.code;
   if (typeof code === "string" && transientCodes.has(code)) return true;
 
-  // Undici often only says "fetch failed" with the real reason on `cause`.
+  // undici just says "fetch failed"
   return typeof err?.message === "string" && err.message.includes("fetch failed");
 }
 
@@ -164,23 +158,20 @@ export async function getLoggedInUser() {
     } catch (error) {
       lastError = error;
 
-      // Genuine auth failure (no/invalid/expired session) -> the user really is
-      // logged out. Return null so the caller redirects to sign-in.
+      // real auth failure, user is logged out
       if (!isTransientNetworkError(error)) {
         console.log(error);
         return null;
       }
 
-      // Transient network blip -> brief backoff and retry instead of pretending
-      // the session is gone.
+      // transient blip, backoff and retry
       if (attempt < maxAttempts - 1) {
         await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
       }
     }
   }
 
-  // Couldn't reach Appwrite at all. Don't log the user out — signal an
-  // infrastructure error so the route can show a retry instead of sign-in.
+  // appwrite unreachable, signal infra error
   console.error("getLoggedInUser: auth service unreachable", lastError);
   throw new SessionUnavailableError(lastError);
 }
@@ -370,7 +361,7 @@ export const deleteBank = async ({ documentId }: { documentId: string }) => {
       documentId,
     );
 
-    // real plaid bank: try to revoke the item, but don't fail the delete if it errors
+    // real plaid bank: revoke item, ignore errors
     if (!bank.isManual && bank.accessToken && bank.accessToken !== "manual") {
       try {
         await plaidClient.itemRemove({ access_token: bank.accessToken });

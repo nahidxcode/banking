@@ -12,7 +12,7 @@ const getPreviousMonth = (month: string) => {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 };
 
-// change vs last month; higherIsBetter flips the color (rising expenses = red)
+// delta badge; higherIsBetter flips the color
 const DeltaBadge = ({
   delta,
   suffix = "%",
@@ -55,7 +55,7 @@ const MonthlyAnalytics = ({
 }: {
   accounts: AnalyticsAccount[];
 }) => {
-  // "all" merges every account; otherwise scope analytics to one account
+  // "all" = every account combined
   const [selectedAccount, setSelectedAccount] = useState("all");
 
   const transactions = useMemo(
@@ -85,7 +85,7 @@ const MonthlyAnalytics = ({
 
   const [selectedMonth, setSelectedMonth] = useState("");
 
-  // keep a valid month selected even when switching accounts changes the list
+  // keep a valid month selected
   const effectiveMonth = availableMonths.includes(selectedMonth)
     ? selectedMonth
     : availableMonths[0] || "";
@@ -126,7 +126,7 @@ const MonthlyAnalytics = ({
       ? (prevAnalytics.netCashflow / prevAnalytics.totalIncome) * 100
       : 0;
 
-  // average daily spend (elapsed days so far if this is the current month)
+  // avg daily spend (elapsed days if current month)
   const [emYear, emMonth] = effectiveMonth
     ? effectiveMonth.split("-").map(Number)
     : [0, 0];

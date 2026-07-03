@@ -18,7 +18,7 @@ export const calculateMonthlyAnalytics = (
       Number(t.amount) > 0 && t.type !== "credit" && t.category !== "Transfer",
   );
 
-  // income = anything tagged "INCOME" (salary, remittance, wallet withdrawals)
+  // income = INCOME-tagged
   const incomeTransactions = monthlyTransactions.filter(
     (t) => t.category === "INCOME",
   );
@@ -48,7 +48,7 @@ export const calculateMonthlyAnalytics = (
       amount,
     }));
 
-  // spending grouped by merchant (transaction name), not category
+  // group by merchant name
   const merchantMap: Record<string, number> = {};
 
   expenses.forEach((transaction) => {

@@ -23,7 +23,7 @@ const dwollaClient = new Client({
   secret: process.env.DWOLLA_SECRET as string,
 });
 
-// Create a Dwolla Funding Source using a Plaid Processor Token
+// create dwolla funding source from plaid token
 export const createFundingSource = async (
   options: CreateFundingSourceOptions,
 ) => {
@@ -100,7 +100,7 @@ export const addFundingSource = async ({
     // create dwolla auth link
     const dwollaAuthLinks = await createOnDemandAuthorization();
 
-    // add funding source to the dwolla customer & get the funding source url
+    // add funding source, get its url
     const fundingSourceOptions = {
       customerId: dwollaCustomerId,
       fundingSourceName: bankName,

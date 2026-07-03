@@ -105,7 +105,7 @@ const TransactionHistoryView = ({
   const start = (currentPage - 1) * ROWS_PER_PAGE;
   const pageRows = filtered.slice(start, start + ROWS_PER_PAGE);
 
-  // Reset to the first page whenever the active filters change the result set.
+  // reset to first page on filter change
   const resetPage = () => setPage(1);
 
   const exportCsv = () => {

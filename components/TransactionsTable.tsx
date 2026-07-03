@@ -56,8 +56,7 @@ const TransactionsTable = ({ transactions }: TransactionTableProps) => {
 
       <TableBody>
         {transactions.map((t: Transaction) => {
-          // demo rows are never pending, so they always read "Success"; only a
-          // genuinely pending (real Plaid) transaction shows "Processing"
+          // only real pending (Plaid) txns show Processing, demo is always Success
           const status = t.pending ? "Processing" : "Success";
           const amount = formatAmount(t.amount);
 

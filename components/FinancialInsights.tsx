@@ -28,7 +28,7 @@ const FinancialInsights = ({
 }: {
   accounts: InsightsAccount[];
 }) => {
-  // "all" merges every account; otherwise scope insights to one account
+  // "all" = every account combined
   const [selectedAccount, setSelectedAccount] = useState("all");
 
   const transactions = useMemo(
@@ -48,7 +48,7 @@ const FinancialInsights = ({
   const savingsRate =
     insights.totalIncome > 0 ? (netSavings / insights.totalIncome) * 100 : 0;
 
-  // qualitative read on the lifetime savings rate
+  // savings rate health label
   const savingsHealth =
     savingsRate < 0
       ? {

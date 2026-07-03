@@ -33,7 +33,6 @@ const AuthForm = ({ type }: { type: string }) => {
 
   const formSchema = authFormSchema(type);
 
-  // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -42,13 +41,12 @@ const AuthForm = ({ type }: { type: string }) => {
     },
   });
 
-  // 2. Define a submit handler.
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     setError(null);
 
     try {
-      // Sign up with Appwrite & create plaid token
+      // create the account
 
       if (type === "sign-up") {
         const userData = {
@@ -64,7 +62,7 @@ const AuthForm = ({ type }: { type: string }) => {
 
         const newUser = await signUp(userData);
 
-        // signUp swallows its own errors and returns undefined on failure
+        // signUp returns undefined on failure
         if (!newUser) {
           setError(
             "We couldn't create your account. The email may already be in use — please try again.",

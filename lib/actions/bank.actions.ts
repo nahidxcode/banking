@@ -14,7 +14,7 @@ import { parseStringify } from "../utils";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
-// dedupe accountsGet within one render (not across requests, so balances stay fresh)
+// dedupe accountsGet per render
 const getPlaidAccounts = cache(async (accessToken: string) => {
   const accountsResponse = await plaidClient.accountsGet({
     access_token: accessToken,
@@ -94,8 +94,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
   }
 };
 
-// look up the account name of every counterparty in a set of transfer records,
-// so each side can show who the transfer was with (not just a generic "Transfer")
+// get counterparty bank names for transfers
 const getTransferCounterpartyNames = async (
   documents: Transaction[],
   currentBankId: string,
@@ -123,9 +122,7 @@ const getTransferCounterpartyNames = async (
   return nameById;
 };
 
-// build the name shown on a transfer row from the viewer's perspective:
-// outgoing -> "Transfer to <receiver>", incoming -> "Transfer from <sender>",
-// keeping the user's note (if any) appended
+// build transfer row name from viewer's side
 const buildTransferName = (
   transferData: Transaction,
   currentBankId: string,
@@ -137,7 +134,7 @@ const buildTransferName = (
     : transferData.senderBankId;
   const counterpartyName = nameById[counterpartyId];
 
-  // a user-entered note is anything other than the default label
+  // note = anything but the default label
   const note =
     transferData.name && transferData.name !== "Transfer"
       ? transferData.name
@@ -157,7 +154,6 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
   try {
     // get bank from db
     const bank = await getBank({ documentId: appwriteItemId });
-    //demo bank
     // demo bank
     if (bank.isManual) {
       const [transferTransactionsData, demoTransactionsData] =
@@ -192,7 +188,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
           id: tx.$id,
           name: tx.name,
           amount: tx.amount,
-          // clamp future-dated demo rows back to when they were created
+          // clamp future dates to created time
           date:
             new Date(tx.date).getTime() > Date.now() ? tx.$createdAt : tx.date,
           paymentChannel:
@@ -281,7 +277,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
       appwriteItemId: bank.$id,
     };
 
-    // sort transactions by date such that the most recent transaction is first
+    // sort by date, newest first
     const allTransactions = [...transactions, ...transferTransactions].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     );
@@ -295,7 +291,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
   }
 };
 
-// institution metadata is static, cache it across requests
+// cache static institution metadata
 const fetchInstitution = unstable_cache(
   async (institutionId: string) => {
     const institutionResponse = await plaidClient.institutionsGetById({
@@ -331,7 +327,7 @@ export const getTransactions = async ({
   let transactions: any = [];
 
   try {
-    // Iterate through each page of new transaction updates for item
+    // page through transaction updates
     while (hasMore) {
       const response = await plaidClient.transactionsSync({
         access_token: accessToken,
@@ -355,7 +351,7 @@ export const getTransactions = async ({
         image: transaction.logo_url,
       }));
 
-      // advance the cursor so the next loop grabs the next page
+      // append this page
       transactions = [...transactions, ...added];
 
       cursor = data.next_cursor;

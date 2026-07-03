@@ -62,7 +62,7 @@ const ConnectAccountModal = ({
 
   const isRemittance = accountType === "remittance";
 
-  // step 5 = connecting animation; run the timer in an effect so it doesn't stack
+  // step 5 = connecting animation
   useEffect(() => {
     if (step !== 5) return;
 
@@ -129,8 +129,7 @@ const ConnectAccountModal = ({
         });
       }
 
-      // let the caller decide what happens next (e.g. route to dashboard after
-      // signup); default to a reload so existing usages refresh in place
+      // let caller handle next step, else reload in place
       if (onLinked) {
         onLinked();
       } else {

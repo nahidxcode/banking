@@ -78,7 +78,7 @@ export const createDemoBank = async ({
   }
 };
 
-// reset balance + regenerate transactions for every demo account (plaid banks skipped)
+// regenerate all demo accounts
 export const regenerateUserDemoData = async (userId: string) => {
   try {
     const { database } = await createAdminClient();
@@ -103,7 +103,7 @@ export const regenerateUserDemoData = async (userId: string) => {
           availableBalance: balance,
         });
       } else {
-        // bank/wallet: fresh BDT balance + transactions (same ranges as first connect)
+        // bank/wallet: fresh balance + transactions
         const balance =
           bank.accountType === "mfs"
             ? Math.floor(Math.random() * (12000 - 3000)) + 3000

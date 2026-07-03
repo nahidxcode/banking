@@ -33,7 +33,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 
 const formSchema = z.object({
-  // optional, but must be valid if filled in
+  // optional, valid if provided
   email: z.union([z.literal(""), z.string().email("Invalid email address")]),
   name: z.string().optional(),
   amount: z.string().min(1, "Please enter an amount"),
@@ -62,7 +62,7 @@ const PaymentTransferForm = ({
     },
   });
 
-  // receiver options = connected accounts minus the chosen source
+  // receivers = connected accounts minus source
   const watchedSenderBank = form.watch("senderBank");
   const watchedSharableId = form.watch("sharableId");
   const watchedAmount = form.watch("amount");
@@ -122,14 +122,14 @@ const PaymentTransferForm = ({
         return;
       }
 
-      // only demo/manual accounts have a balance we can move
+      // only manual accounts have a movable balance
       const canAdjust = (bank: any) =>
         bank?.isManual || bank?.accessToken === "manual";
 
       const isManualTransfer = canAdjust(senderBank) || canAdjust(receiverBank);
 
       if (isManualTransfer) {
-        // don't credit the receiver without deducting the sender, or the total inflates
+        // deduct sender before crediting receiver
         if (canAdjust(senderBank)) {
           const senderBalance = Number(senderBank.currentBalance || 0);
 
@@ -139,14 +139,12 @@ const PaymentTransferForm = ({
             return;
           }
 
-          // deduct from demo sender
           await updateBankBalance({
             bankId: senderBank.$id,
             currentBalance: senderBalance - amount,
           });
         }
 
-        // add to demo receiver
         if (canAdjust(receiverBank)) {
           await updateBankBalance({
             bankId: receiverBank.$id,
@@ -274,7 +272,7 @@ const PaymentTransferForm = ({
 
                 form.setValue("sharableId", value, { shouldValidate: true });
 
-                // it's your own account, prefill your email
+                // own account, prefill email
                 if (value && userEmail) {
                   form.setValue("email", userEmail, { shouldValidate: true });
                 }

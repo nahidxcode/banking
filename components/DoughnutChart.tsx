@@ -24,8 +24,7 @@ const DoughnutChart = ({ accounts }: DoughnutChartProps) => {
           "#14b8a6",
           "#ec4899",
         ],
-        // Gaps between slices separate the colors without drawing a ring
-        // around the outer/inner edges.
+        // spacing gaps instead of a border ring
         borderWidth: 0,
         spacing: 4,
       },

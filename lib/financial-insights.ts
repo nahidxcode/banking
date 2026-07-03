@@ -7,7 +7,7 @@ export const calculateFinancialInsights = (transactions: Transaction[]) => {
       Number(t.amount) > 0 && t.type !== "credit" && t.category !== "Transfer",
   );
 
-  // income = anything tagged "INCOME" (salary, remittance, wallet withdrawals)
+  // income = INCOME-tagged
   const income = transactions.filter((t) => t.category === "INCOME");
 
   const totalSpent = spending.reduce((sum, t) => sum + Number(t.amount), 0);

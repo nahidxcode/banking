@@ -1,9 +1,6 @@
 "use client";
 
-// Friendly "can't reach the server" screen shown when Appwrite is briefly
-// unreachable. Used both by the (root) error boundary and directly by the
-// (root) layout (an error.tsx cannot catch an error thrown by the layout of
-// its own segment, so the layout has to render this itself).
+// "can't reach server" screen for appwrite outages; used by error boundary and layout
 export default function ConnectionError({ onRetry }: { onRetry?: () => void }) {
   return (
     <section className="flex h-full min-h-screen w-full flex-col items-center justify-center p-8 text-center">

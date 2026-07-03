@@ -11,7 +11,7 @@ import { getLoggedInUser } from "@/lib/auth";
 import { countTransactionCategories } from "@/lib/utils";
 import { redirect } from "next/navigation";
 
-// small month-over-month delta badge; color depends on whether "up" is good
+// month-over-month delta badge
 const TrendChip = ({
   pct,
   goodWhenUp,
@@ -45,8 +45,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
     userId: loggedIn.$id,
   });
 
-  // getAccounts swallows its errors and returns undefined on failure — show a
-  // friendly fallback instead of a blank screen
+  // getAccounts returns undefined on failure
   if (!accounts) {
     return (
       <section className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
@@ -75,7 +74,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
     ) || [];
   const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
 
-  // pull all accounts' txns so stats cover everything; table shows the selected one
+  // all accounts' txns for stats
   const accountResults = await Promise.all(
     accountsData.map((a: Account) =>
       getAccount({ appwriteItemId: a.appwriteItemId }),
@@ -119,7 +118,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
 
   const categories = countTransactionCategories(allTransactions);
 
-  // previous calendar month, for the month-over-month trend chips
+  // prev month, for trend chips
   const prevMonthRef = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const inMonthOf = (date: string, ref: Date) => {
     const d = new Date(date);
@@ -145,7 +144,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const incomeTrend = pctChange(monthlyIncome, lastMonthIncome);
   const spendingTrend = pctChange(monthlySpending, lastMonthSpending);
 
-  // account-type breakdown for the stat subtexts
+  // account counts for subtexts
   const walletCount = accountsData.filter(
     (a: Account) => a.accountType === "mfs",
   ).length;
@@ -188,7 +187,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
       </div>
 
       {accountsData.length === 0 ? (
-        /* fresh user with no accounts — guide them to connect one */
+        /* no accounts yet */
         <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center shadow-sm dark:border-gray-700 dark:bg-slate-800">
           <span className="flex size-14 items-center justify-center rounded-full bg-blue-500/10 text-blue-500">
             <Wallet size={28} />

@@ -3,11 +3,7 @@
 import { useEffect } from "react";
 import ConnectionError from "@/components/ConnectionError";
 
-// Catches errors thrown while rendering any (root) PAGE — most importantly the
-// SessionUnavailableError raised when Appwrite is briefly unreachable. We keep
-// the user's session intact and offer a retry instead of bouncing to sign-in.
-// (Errors thrown by the (root) layout itself are handled inside that layout,
-// since an error boundary cannot catch its own segment's layout.)
+// catches page render errors (mainly SessionUnavailableError) — offer retry instead of sign-in bounce
 export default function RootError({
   error,
   reset,

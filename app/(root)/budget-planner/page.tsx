@@ -40,7 +40,7 @@ const BudgetPlannerPage = async () => {
 
   const budgets = await getBudgets(user.$id);
 
-  // per-budget usage so the overview matches the cards
+  // per-budget usage
   const budgetUsages: {
     budget: Budget;
     spent: number;

@@ -17,7 +17,7 @@ export const createBudget = async ({
   try {
     const { database } = await createAdminClient();
 
-    // one budget per category — duplicates double-count in the overview totals
+    // one budget per category
     const existing = await database.listDocuments(
       DATABASE_ID!,
       BUDGETS_COLLECTION_ID!,

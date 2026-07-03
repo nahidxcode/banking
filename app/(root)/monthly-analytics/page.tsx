@@ -25,7 +25,7 @@ const MonthlyAnalyticsPage = async () => {
       }),
   );
 
-  // per-account bundles so the page can scope analytics to a single account
+  // per-account bundles for scoping
   const accounts = accountResults
     .filter((r: any) => r?.data)
     .map((r: any) => ({

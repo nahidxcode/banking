@@ -12,7 +12,7 @@ const Money = ({
   const symbol = formatted.charAt(0);
   const rest = formatted.slice(1);
 
-  // formatAmount drops the sign, so restore it for negatives (e.g. remaining)
+  // formatAmount drops sign, restore for negatives
   const negative = value < 0;
 
   return (

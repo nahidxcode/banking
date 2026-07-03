@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import * as Sentry from "@sentry/nextjs";
 import type { Metadata } from "next";
 
-// Add or edit your "generateMetadata" to include the Sentry trace data:
+// include Sentry trace data
 export function generateMetadata(): Metadata {
   return {
     // ... your existing metadata
@@ -26,7 +26,7 @@ export default async function RootLayout({
   try {
     loggedIn = await getLoggedInUser();
   } catch (error) {
-    // Appwrite was unreachable — don't log the user out, show a retry instead.
+    // appwrite unreachable — show retry, keep session
     if (error instanceof SessionUnavailableError) return <ConnectionError />;
     throw error;
   }

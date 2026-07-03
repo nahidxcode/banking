@@ -69,8 +69,7 @@ export const createRemittanceAccount = async ({
   }
 };
 
-// withdraw USD from a remittance account into a demo bank/wallet, converting to
-// BDT and recording it as income on the target
+// withdraw USD to a demo bank as BDT income
 export const withdrawRemittance = async ({
   remittanceBankId,
   targetBankId,
@@ -146,7 +145,7 @@ export const withdrawRemittance = async ({
       date: now,
     });
 
-    // log the outflow (USD) on the remittance account's ledger
+    // log the USD outflow
     await createDemoTransaction({
       bankId: remittance.$id,
       name: `Withdrawal to ${target.bankName}`,

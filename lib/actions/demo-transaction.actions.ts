@@ -6,8 +6,7 @@ import { createAdminClient } from "../appwrite";
 const { APPWRITE_DATABASE_ID, APPWRITE_DEMO_TRANSACTION_COLLECTION_ID } =
   process.env;
 
-// categories use plaid's personal_finance_category values; amounts in BDT, kept
-// in a tight band (~100-3500) so no one category dominates the charts
+// plaid categories, amounts in BDT
 const sampleTransactions = [
   ["Shwapno", "GENERAL MERCHANDISE", "debit", [300, 1600]],
   ["Meena Bazar", "GENERAL MERCHANDISE", "debit", [400, 1800]],
@@ -46,7 +45,7 @@ export const generateDemoTransactions = async (bankId: string) => {
 
   const today = new Date();
 
-  // build all rows first, then write concurrently to avoid ~40-70 sequential writes
+  // build rows first, write concurrently
   const rows: Record<string, unknown>[] = [];
 
   // monthly salary for the last 6 months

@@ -94,9 +94,7 @@ export function formatUsd(amount: number): string {
   }).format(absAmount)}`;
 }
 
-// JSON.stringify(undefined) returns undefined, and JSON.parse(undefined) throws.
-// Guard so a missing record (e.g. an empty Appwrite lookup) yields undefined
-// instead of crashing the caller.
+// undefined-safe deep clone
 export const parseStringify = (value: any) =>
   value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 
@@ -189,7 +187,7 @@ export function countTransactionCategories(
     }),
   );
 
-  // rank by how much was spent, not how many transactions
+  // rank by amount spent
   aggregatedCategories.sort((a, b) => b.amount - a.amount);
 
   return aggregatedCategories;
@@ -229,7 +227,21 @@ export const authFormSchema = (type: string) =>
     city: type === "sign-in" ? z.string().optional() : z.string().max(50),
     postalCode:
       type === "sign-in" ? z.string().optional() : z.string().min(3).max(6),
-    dateOfBirth: type === "sign-in" ? z.string().optional() : z.string().min(3),
+    // dwolla needs strict YYYY-MM-DD
+    dateOfBirth:
+      type === "sign-in"
+        ? z.string().optional()
+        : z
+            .string()
+            .regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD")
+            .refine((v) => {
+              const d = new Date(`${v}T00:00:00Z`);
+              return (
+                !Number.isNaN(d.getTime()) &&
+                d.toISOString().slice(0, 10) === v &&
+                d <= new Date()
+              );
+            }, "Enter a valid date of birth"),
     // both
     email: z.string().email(),
     password: z.string().min(8),
