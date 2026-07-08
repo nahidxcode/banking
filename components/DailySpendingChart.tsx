@@ -16,9 +16,11 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 const DailySpendingChart = ({
   transactions,
   month,
+  date,
 }: {
   transactions: Transaction[];
   month: string; // "YYYY-MM"
+  date?: string;
 }) => {
   const [yearStr, monthStr] = (month || "").split("-");
   const year = Number(yearStr);
@@ -54,7 +56,16 @@ const DailySpendingChart = ({
         Daily Spending
       </h2>
       <p className="mb-5 text-sm text-gray-500 dark:text-gray-400">
-        How your spending was distributed across the days of the month.
+        {date
+          ? `How your spending looked on ${new Date(date).toLocaleDateString(
+              "en-US",
+              {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              },
+            )}.`
+          : "How your spending was distributed across the days of the month."}
       </p>
 
       {hasData ? (
@@ -104,7 +115,9 @@ const DailySpendingChart = ({
         </div>
       ) : (
         <p className="py-10 text-center text-sm text-gray-500 dark:text-gray-400">
-          No spending recorded for this month.
+          {date
+            ? "No spending recorded for this day."
+            : "No spending recorded for this month."}
         </p>
       )}
     </div>

@@ -1,15 +1,29 @@
+const getMonthKey = (value: string) => {
+  const date = new Date(value);
+
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+};
+
+const getDateKey = (value: string) => {
+  const date = new Date(value);
+
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+    2,
+    "0",
+  )}-${String(date.getDate()).padStart(2, "0")}`;
+};
+
 export const calculateMonthlyAnalytics = (
   transactions: Transaction[],
   selectedMonth: string,
+  selectedDate?: string,
 ) => {
   const monthlyTransactions = transactions.filter((transaction) => {
-    const transactionDate = new Date(transaction.date);
+    if (selectedDate) {
+      return getDateKey(transaction.date) === selectedDate;
+    }
 
-    const transactionMonth = `${transactionDate.getFullYear()}-${String(
-      transactionDate.getMonth() + 1,
-    ).padStart(2, "0")}`;
-
-    return transactionMonth === selectedMonth;
+    return getMonthKey(transaction.date) === selectedMonth;
   });
 
   // transfers are internal, not real income/spending

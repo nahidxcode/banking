@@ -2,7 +2,6 @@ export const calculateBudgetRecommendations = (transactions: Transaction[]) => {
   const categoryMonths: Record<string, Record<string, number>> = {};
 
   transactions.forEach((transaction) => {
-    // only budget real spending, skip income + transfers
     if (transaction.type === "credit" || transaction.category === "Transfer")
       return;
 
