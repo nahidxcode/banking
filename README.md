@@ -9,6 +9,14 @@
 </p>
 
 <p align="center">
+  <a href="https://banking-fawn.vercel.app/"><strong>🚀 Live Demo</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/nahidxcode/banking"><strong>📂 GitHub Repository</strong></a>
+  &nbsp; | &nbsp;
+  <a href="./docs/FinLink-Thesis-Report.pdf"><strong>📘 Thesis Report</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-14-black?logo=next.js" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
@@ -18,30 +26,30 @@
 
 ---
 
-## Overview
+## 📌 Overview
 
-**FinLink** is a web-based finance management platform designed to bring multiple financial activities together in one place. Users can connect bank accounts, monitor transactions, review account balances, and manage their finances through a centralized dashboard.
+**FinLink** is a web-based finance management platform designed to bring multiple financial activities together in one place. It provides users with a centralized dashboard to connect bank accounts, monitor transactions, review account balances, and manage their finances.
 
-The platform integrates **Plaid** for bank account connectivity and account data retrieval, **Dwolla** for payment and transfer functionality, and **Appwrite** for authentication and backend data management.
+The platform integrates **Plaid** for bank account connectivity and financial data retrieval, **Dwolla** for payment and transfer functionality, and **Appwrite** for authentication and backend data management.
 
-## Features
+## ✨ Features
 
 | Feature | Description |
 |---|---|
-| **User Authentication** | Secure account registration and login using Appwrite. |
-| **Bank Integration** | Connect supported bank accounts through Plaid Link. |
-| **Financial Dashboard** | View account balances and financial activity in one place. |
-| **Transaction Management** | Review and organize transaction records. |
-| **Fund Transfers** | Backend integration with Dwolla for funding sources and transfer requests. |
-| **Financial Analytics** | Visualize financial activity using interactive charts. |
-| **Responsive Interface** | Access the platform across desktop, tablet, and mobile devices. |
+| 🔐 **User Authentication** | User registration and login using Appwrite. |
+| 🏦 **Bank Integration** | Connect supported financial institutions through Plaid Link. |
+| 📊 **Financial Dashboard** | View connected accounts, balances, and financial activity. |
+| 💳 **Transaction Management** | Retrieve and manage transaction records. |
+| 💸 **Fund Transfers** | Dwolla integration for customer management, funding sources, and transfer requests. |
+| 📈 **Financial Analytics** | Visualize financial information through interactive charts. |
+| 📱 **Responsive Design** | Access the application across desktop, tablet, and mobile devices. |
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | [Next.js](https://nextjs.org/) | React framework and application routing |
-| [React](https://react.dev/) | User interface |
+| [React](https://react.dev/) | User interface development |
 | [TypeScript](https://www.typescriptlang.org/) | Type-safe development |
 | [Tailwind CSS](https://tailwindcss.com/) | Styling and responsive layouts |
 | [shadcn/ui](https://ui.shadcn.com/) | Reusable UI components |
@@ -50,28 +58,49 @@ The platform integrates **Plaid** for bank account connectivity and account data
 | [Dwolla](https://www.dwolla.com/) | Funding source and payment transfer integration |
 | [Chart.js](https://www.chartjs.org/) | Financial data visualization |
 
-## How It Works
+## 🏗️ How It Works
 
-The main bank connection workflow follows these steps:
+The bank connection workflow follows these steps:
 
-1. **User authentication:** A user creates an account or signs in through Appwrite.
-2. **Bank connection:** Plaid Link allows the user to select and authenticate with a supported financial institution.
-3. **Token exchange:** The application exchanges the temporary public token for a Plaid access token.
-4. **Account retrieval:** The backend retrieves the connected account information from Plaid.
-5. **Funding source setup:** The application uses Dwolla's processor integration to create a funding source.
-6. **Data management:** Relevant account and transaction information is stored and managed through Appwrite.
+1. **User Authentication:** Users create an account or sign in through Appwrite.
+2. **Bank Connection:** Plaid Link allows users to select and authenticate with a supported financial institution.
+3. **Token Exchange:** The application exchanges the temporary Plaid public token for an access token.
+4. **Account Retrieval:** The backend retrieves connected bank account information through Plaid.
+5. **Funding Source Setup:** The application uses Dwolla's processor integration to create a funding source.
+6. **Data Management:** Relevant account information and transaction records are managed through Appwrite.
 
-## Getting Started
+## 🗄️ Database Architecture
 
-Follow these steps to run FinLink locally.
+FinLink uses Appwrite Database to organize and manage user profiles, connected bank accounts, financial transactions, budgets, and savings goals.
+
+The database consists of six main collections:
+
+| Collection | Purpose |
+|---|---|
+| `users` | Stores user profile and Dwolla customer information. |
+| `banks` | Stores connected bank account details, balances, and integration references. |
+| `transactions` | Stores transaction details, including sender, receiver, and bank information. |
+| `budgets` | Stores spending limits for different categories. |
+| `goals` | Tracks savings goals, target amounts, and deadlines. |
+| `demo_transactions` | Stores sample transactions associated with demo bank accounts. |
+
+### Database Schema
+
+<p align="center">
+  <img src="./docs/database-schema.svg" alt="FinLink Database Schema" width="100%" />
+</p>
+
+## 🚀 Getting Started
+
+Follow these instructions to run FinLink locally.
 
 ### Prerequisites
 
 - Node.js 18 or later
 - npm
-- Appwrite project and API credentials
-- Plaid account and API credentials
-- Dwolla account and API credentials
+- An Appwrite project and API credentials
+- A Plaid account and API credentials
+- A Dwolla account and API credentials
 
 ### 1. Clone the Repository
 
@@ -88,7 +117,7 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file in the root directory and add the required credentials for Appwrite, Plaid, and Dwolla.
+Create a `.env.local` file in the root directory and configure the required credentials for Appwrite, Plaid, and Dwolla.
 
 ```env
 # Appwrite
@@ -111,60 +140,98 @@ DWOLLA_SECRET=
 DWOLLA_BASE_URL=
 ```
 
-Use the exact variable names expected by the application's source code and configure any additional variables required by your environment.
+Make sure to use the exact environment variable names required by the application source code. Additional configuration may be necessary depending on your environment.
 
-**Important:** Never commit `.env.local` or expose secret API credentials in a public repository.
+**Security Note:** Never commit `.env.local` or expose private API credentials in a public repository.
 
-### 4. Run the Development Server
+### 4. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser.
+Open your browser and visit:
 
-## Integration Notes
+[http://localhost:3001](http://localhost:3001)
 
-- **Plaid:** The project includes Plaid Link, link-token creation, public-token exchange, and bank account retrieval. Available institutions and data depend on the configured Plaid environment.
-- **Dwolla:** The backend includes customer creation, funding source setup, and transfer request functionality.
-- **Appwrite:** Handles user authentication and application data storage.
+## 🔌 Third-Party Integrations
 
-The presence of integration code does not mean live financial services are automatically enabled. Testing and production use require valid credentials, appropriate account configuration, and any necessary provider approvals. Use sandbox environments for development and testing.
+### Plaid
 
-## Project Structure
+The application includes Plaid integration for:
+
+- Creating Link tokens.
+- Connecting supported financial institutions through Plaid Link.
+- Exchanging public tokens for access tokens.
+- Retrieving connected bank account information.
+- Removing connected Plaid items.
+
+### Dwolla
+
+The backend includes Dwolla integration for:
+
+- Creating customer accounts.
+- Setting up bank funding sources.
+- Generating processor tokens through Plaid.
+- Creating transfer requests.
+
+### Appwrite
+
+Appwrite provides the backend infrastructure for:
+
+- User authentication.
+- Database management.
+- Storing user and bank account information.
+- Managing transaction records.
+
+**Integration Disclaimer:** The project contains integration code for Plaid and Dwolla. Actual functionality depends on valid API credentials, supported financial institutions, provider configuration, and the selected sandbox or production environment. Production financial operations may require additional approvals.
+
+## 📂 Project Structure
 
 ```text
 banking/
+│
 ├── app/                  # Next.js application routes
 ├── components/           # Reusable UI components
+├── docs/                 # Academic and technical documentation
+│   ├── database-schema.svg
+│   └── FinLink-Thesis-Report.pdf
+│
 ├── lib/
 │   ├── actions/          # Server actions and integrations
 │   └── ...               # Application utilities
+│
 ├── public/               # Static assets
 ├── types/                # TypeScript definitions
+│
 ├── .env.local            # Local environment variables
 ├── next.config.mjs       # Next.js configuration
 ├── package.json          # Dependencies and scripts
 └── README.md
 ```
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- Expanded financial institution support
-- Improved transaction categorization
-- More detailed financial reports and insights
-- Enhanced security and multi-factor authentication
-- Additional financial service integrations
+- Expanded financial institution support.
+- Improved transaction categorization.
+- More detailed financial reports and insights.
+- Enhanced security and multi-factor authentication.
+- Additional financial service integrations.
+- Improved financial planning and budgeting tools.
 
-## Academic Project
+## 🎓 Academic Project
 
-**Developed as an undergraduate Computer Science and Engineering project.**
+FinLink was developed as an undergraduate Computer Science and Engineering project.
 
-- **Institution:** Northern University Bangladesh
-- **Department:** Computer Science and Engineering
-- **Project:** FinLink – An Integrated Finance Management Platform
-- **Supervisor:** Ms. Nizia Nahyan, Lecturer, Department of CSE
+| Detail | Information |
+|---|---|
+| **Project Name** | FinLink – An Integrated Finance Management Platform |
+| **Institution** | Northern University Bangladesh |
+| **Department** | Computer Science and Engineering |
+| **Project Supervisor** | Ms. Nizia Nahyan, Lecturer, Department of CSE |
 
-## License
+For more information about the project's objectives, methodology, architecture, and implementation, see the [Thesis Report](./docs/FinLink-Thesis-Report.pdf).
+
+## 📄 License
 
 This project was developed for academic and educational purposes.
